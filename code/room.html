@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Do You Discriminate? Quiz</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Poppins", Arial, sans-serif;
+    color: #4a2c2a;
+    background: url('mybackground.png') center/cover no-repeat fixed;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Pinkish-brown tint overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(235, 182, 182, 0.55), rgba(201, 155, 142, 0.55));
+    z-index: 0;
+  }
+
+  /* Floating sparkles (cute detail) */
+  .sparkle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: rgba(255, 220, 230, 0.8);
+    border-radius: 50%;
+    animation: float 6s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes float {
+    from {
+      transform: translateY(100vh) scale(0.8);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-10vh) scale(1.2);
+      opacity: 0;
+    }
+  }
+
+  .quiz-container {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    width: 90%;
+    max-width: 1100px;
+    background: rgba(255, 240, 245, 0.9);
+    border-radius: 25px;
+    overflow: hidden;
+    margin-top: 8vh;
+    box-shadow: 0 8px 25px rgba(167, 107, 97, 0.3);
+    position: relative;
+    z-index: 1;
+    border: 3px solid rgba(215, 160, 155, 0.4);
+    animation: fadeIn 1s ease;
+  }
+
+  .main-image {
+    flex: 0 0 320px;
+    background: rgba(215, 160, 155, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .main-image img {
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+    border-radius: 0 0 0 20px;
+    transition: transform 0.4s ease;
+  }
+
+  .main-image img:hover {
+    transform: scale(1.04) rotate(-1deg);
+  }
+
+  .quiz-content {
+    flex: 1;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 18px;
+    animation: slideUp 0.7s ease;
+  }
+
+  .progress {
+    font-size: 14px;
+    text-align: right;
+    color: #9b5e5e;
+    opacity: 0.8;
+  }
+
+  .question {
+    font-size: 22px;
+    font-weight: 600;
+    color: #6b3b3b;
+    background: rgba(255, 228, 230, 0.7);
+    padding: 10px 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(215, 160, 155, 0.4);
+    transition: all 0.4s ease;
+    box-shadow: inset 0 0 10px rgba(255, 190, 200, 0.3);
+  }
+
+  .options button {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    background: linear-gradient(135deg, #d7a09b, #e9c0be);
+    color: #fff8f6;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    text-align: left;
+    letter-spacing: 0.3px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 3px 8px rgba(170, 110, 105, 0.3);
+  }
+
+  .options button:hover {
+    transform: translateX(6px);
+    box-shadow: 0 6px 12px rgba(150, 90, 85, 0.4);
+    background: linear-gradient(135deg, #c78a85, #e3b7b5);
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+
+  @keyframes slideUp {
+    from {transform: translateY(30px); opacity: 0;}
+    to {transform: translateY(0); opacity: 1;}
+  }
+
+  @media (max-width: 768px) {
+    .quiz-container {
+      flex-direction: column;
+    }
+    .main-image {
+      flex: none;
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- cute floating sparkles -->
+<script>
+  for (let i = 0; i < 25; i++) {
+    const sparkle = document.createElement("div");
+    sparkle.classList.add("sparkle");
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.animationDuration = 4 + Math.random() * 5 + "s";
+    sparkle.style.opacity = Math.random();
+    document.body.appendChild(sparkle);
+  }
+</script>
+
+<div class="quiz-container">
+  <div class="main-image">
+    <img src="char2.png" alt="Main Image">
+  </div>
+
+  <div class="quiz-content">
+    <div class="progress" id="progress">Question 1 / 15</div>
+    <div class="question" id="question-text">Loading question...</div>
+
+    <div class="options">
+      <button onclick="answer('a')">Option A</button>
+      <button onclick="answer('b')">Option B</button>
+      <button onclick="answer('c')">Option C</button>
+      <button onclick="answer('d')">Option D</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    { text: "Do you ever use terms like chapri?", group: "A", options: ["Yes, very much", "Sometimes", "Rarely", "Never"] },
+    { text: "When you hear someone speak in a strong regional accent, what’s your first reaction?", group: "A", options: ["I mock the accent", "I think its weird", "I dont really care", "I dont really notice it but when I do I want to know more about it."] },
+    { text: "How do you feel about someone being proud of their caste or community identity?", group: "A", options: ["I think its good!", "I dont mind it", "I dont care", "I think its casteist"] },
+    { text: "When you see an inter-caste marriage story online, how do you feel?", group: "A", options: ["I feel like its wrong", "I think they wont work out", "I dont concern myself with it", "I think its a normal marriage"] },
+    { text: "Do you feel uncomfortable when someone brings up casteism?", group: "A", options: ["A lot", "Somewhat", "A little", "Not at all"] },
+    { text: "Do you think a misgynistic man is worse or a misogynistic woman??", group: "B", options: ["Misogynistic men", "Theyre both equally as nice", "Theyre both equally as bad", "Misogynistic women"] },
+    { text: " Woman in a leadership role — your first thought", group: "B", options: ["Unfit for tough calls", "Surprising", "Awkward", "Normal"] },
+    { text: "Do you care about the male loneliness epidemic", group: "B", options: ["No", "Not much", "Somewhat", "Yes, a lot!"] },
+    { text: "Do you try to avoid practicing popular feminist", group: "C", options: ["Yes", "Sometimes", "Rarely", "No"] },
+    { text: "When you see a bad driver on the road- do you assume it is a woman?", group: "B", options: ["Yes", "Sometimes", "Rarely", "Never"] },
+    { text: "Do you wish that your skin tone was more fair than it is?", group: "B", options: ["A lot", "Somewhat", "Not much", "Not at all"] },
+    { text: "Do you feel embarrassed talking in your native language", group: "C", options: ["Yes", "Sometimes", "Rarely", "Never"] },
+    { text: "How often do you avoid speaking in your mother tongue?", group: "C", options: ["Daily", "Sometimes", "Rarely", "Never"] },
+    { text: "Do you measure and judge people by the conventional beauty standards?", group: "C", options: ["Yes", "Sometimes", "Rarely", "No"] },
+    { text: "Do you wish you belonged to a different ethnicity?", group: "C", options: ["A lot", "Sometimes", "Rarely", "Never"] },
+    
+  ];
+
+
+
+  const optionValues = { a: 20, b: 13, c: 7, d: 0 };
+  let currentQuestion = 0;
+  let scores = { A: 0, B: 0, C: 0 };
+
+  const questionText = document.getElementById("question-text");
+  const progressText = document.getElementById("progress");
+  const optionButtons = document.querySelectorAll(".options button");
+
+  function showQuestion() {
+    const q = questions[currentQuestion];
+    questionText.textContent = q.text;
+    progressText.textContent = `Question ${currentQuestion + 1} / ${questions.length}`;
+    optionButtons.forEach((btn, i) => {
+      btn.textContent = q.options[i];
+    });
+  }
+
+  function answer(option) {
+    const q = questions[currentQuestion];
+    scores[q.group] += optionValues[option] || 0;
+    currentQuestion++;
+
+    document.querySelector(".quiz-content").style.opacity = 0;
+    setTimeout(() => {
+      if (currentQuestion < questions.length) {
+        showQuestion();
+        document.querySelector(".quiz-content").style.opacity = 1;
+      } else {
+        const params = `?A=${scores.A}&B=${scores.B}&C=${scores.C}`;
+        window.location.href = "result.html" + params;
+      }
+    }, 400);
+  }
+
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: "smooth"
+      });
+    }, 800);
+  });
+
+  window.onbeforeunload = function() {
+    window.scrollTo(0, 0);
+  };
+
+  showQuestion();
+</script>
+
+</body>
+</html>
+
+
+
+

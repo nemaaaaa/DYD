@@ -1,0 +1,132 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden; 
+  overflow-y: auto;     
+  font-family: Arial, sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background: url('mybackground.png') center center / cover no-repeat fixed;
+  image-rendering: pixelated;
+  padding-top: 10vh;
+  height: 200vh;
+  transition: background 0.5s ease;
+  
+  position: relative;
+}
+
+/* Pinkish-brown light tint behind everything */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(235,182,182,0.25), rgba(201,155,142,0.25));
+  pointer-events: none;
+  z-index: 0; /* behind all content */
+}
+
+/* Make sure main content is above the tint */
+.quiz-container,
+.character-container,
+header {
+  position: relative;
+  z-index: 1;
+}
+
+header {
+  text-align: center;
+  margin-top: -20vh;
+  margin-bottom: 40px;
+  transition: transform 0.5s ease;
+}
+
+header img {
+  width: 85vw;
+  max-width: 900px;
+  height: auto;
+  image-rendering: pixelated;
+  display: block;
+  margin: 0 auto;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: transform 0.3s ease;
+}
+
+
+.character-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.character-container img {
+  width: 280px;
+  height: auto;
+  image-rendering: pixelated;
+  transition: transform 0.3s ease;
+}
+
+.character-container img:hover {
+  transform: scale(1.03);
+}
+
+.decor {
+  position: fixed;
+  top: 20%;
+  width: 250px;
+  image-rendering: pixelated;
+  opacity: 0.95;
+  pointer-events: none;
+  transition: transform 2s ease-in-out, opacity 1s ease;
+  z-index: 1;
+  animation: float 4s ease-in-out infinite alternate;
+}
+
+.decor-left {
+  left: 100px;
+}
+
+.decor-right {
+  right: 100px;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(15px) rotate(3deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+#particleCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+
+
+

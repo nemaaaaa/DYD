@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do You Discriminate? Results</title>
+
+<!-- Google Fonts for headers -->
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fbe8eb, #f3f0f5);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding: 40px 0;
+  }
+
+  /* Floating sparkles */
+  .sparkle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: rgba(255, 220, 230, 0.8);
+    border-radius: 50%;
+    animation: float 6s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes float {
+    from { transform: translateY(100vh) scale(0.8); opacity: 1; }
+    to { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+  }
+
+  /* Popup container */
+  .result-popup {
+    background: rgba(255, 245, 250, 0.95);
+    border-radius: 25px;
+    border: 2px solid #e9c0be;
+    padding: 30px 40px;
+    max-width: 600px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(167, 107, 97, 0.3);
+    position: relative;
+    z-index: 2;
+    animation: fadeIn 1s ease;
+  }
+
+  .result-popup h1 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1.5rem;
+    color: #4a2c2a;
+    margin-bottom: 15px;
+  }
+
+  .percentage-text {
+    font-size: 1rem;
+    margin-bottom: 25px;
+    color: #6b3b3b;
+    line-height: 1.5;
+  }
+
+  canvas {
+    max-width: 250px;
+    margin: 0 auto 25px;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  canvas:hover {
+    transform: scale(1.05);
+  }
+
+  /* Links styling (line-wise) */
+  .resource-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+  }
+
+  .resource-links a {
+    display: block;
+    background: linear-gradient(135deg, #d7a09b, #e9c0be);
+    color: #fff8f6;
+    padding: 12px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 3px 8px rgba(170, 110, 105, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .resource-links a:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 6px 12px rgba(150, 90, 85, 0.4);
+    background: linear-gradient(135deg, #c78a85, #e3b7b5);
+  }
+
+  .final-message {
+    margin-top: 30px;
+    font-size: 0.95rem;
+    color: #4a2c2a;
+    background: #fff0f2;
+    padding: 15px 20px;
+    border-radius: 15px;
+    border: 1px solid #e9c0be;
+    box-shadow: inset 0 0 10px rgba(255, 190, 200, 0.3);
+    line-height: 1.5;
+    text-align: left;
+    font-style: italic;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating sparkles -->
+<script>
+  for (let i = 0; i < 25; i++) {
+    const sparkle = document.createElement("div");
+    sparkle.classList.add("sparkle");
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.animationDuration = 4 + Math.random() * 5 + "s";
+    sparkle.style.opacity = Math.random();
+    document.body.appendChild(sparkle);
+  }
+</script>
+
+<div class="result-popup">
+  <h1>YOU MIGHT HAVE</h1>
+  <canvas id="resultChart" width="250" height="250"></canvas>
+  <div class="percentage-text" id="percentagesText">
+    Loading results...
+  </div>
+
+  <div class="resource-links" id="educationLinks">
+    <h2>Education Links</h2>
+  </div>
+  <div class="resource-links" id="donationLinks">
+    <h2>Donation Links</h2>
+  </div>
+
+  <div class="final-message">
+    Thank you for visiting this website! You are reflecting on your actions, which shows you have a conscience. No one is perfect, and every step towards awareness matters. Keep learning and growing!
+  </div>
+</div>
+
+<!-- Chart.js library for pie chart -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // Retrieve scores from URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const scoreA = parseInt(urlParams.get("A")) || 0;
+  const scoreB = parseInt(urlParams.get("B")) || 0;
+  const scoreC = parseInt(urlParams.get("C")) || 0;
+
+  const total = scoreA + scoreB + scoreC || 1; // avoid division by zero
+  const percentA = Math.round((scoreA / total) * 100);
+  const percentB = Math.round((scoreB / total) * 100);
+  const percentC = Math.round((scoreC / total) * 100);
+
+  const ctx = document.getElementById('resultChart').getContext('2d');
+  const chart = new Chart(ctx, {
+    type: 'pie',
+    data: {
+      labels: ['Casteism', 'Gender Inequality', 'Racism'],
+      datasets: [{
+        data: [percentA, percentB, percentC],
+        backgroundColor: ['#d7a09b', '#e9c0be', '#f3d3d7'],
+        hoverOffset: 15
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return context.label + ': ' + context.parsed + '%';
+            }
+          }
+        }
+      }
+    }
+  });
+
+  document.getElementById('percentagesText').innerHTML = `
+    ${percentA}% mild Casteism<br>
+    ${percentB}% mild Gender Inequality<br>
+    ${percentC}% mild Racism
+  `;
+
+  // Sample links (10 each)
+  const educationLinks = [
+    {text:"Learn About Equality","url":"https://www.un.org/sustainabledevelopment/education/"},
+    {text:"Understanding Gender Bias","url":"https://www.genderatwork.org/"},
+    {text:"Anti-Racism Resources","url":"https://www.racialequitytools.org/"},
+    {text:"Cultural Awareness","url":"https://www.tolerance.org/"},
+    {text:"SDG 10 Information","url":"https://sdgs.un.org/goals/goal10"},
+    {text:"Human Rights Education","url":"https://www.humanrightseducation.info/"},
+    {text:"Equity in Schools","url":"https://www.edutopia.org/"},
+    {text:"Discrimination Studies","url":"https://www.apa.org/topics/racism-bias-discrimination"},
+    {text:"Social Justice Learning","url":"https://www.learningforjustice.org/"},
+    {text:"Inclusive Education","url":"https://www.globalpartnership.org/education"}
+  ];
+
+  const donationLinks = [
+    {text:"UNICEF","url":"https://www.unicef.org/donate"},
+    {text:"Amnesty International","url":"https://www.amnesty.org/en/donate/"},
+    {text:"Oxfam","url":"https://www.oxfam.org/en/donate"},
+    {text:"CARE","url":"https://www.care.org/donate/"},
+    {text:"Red Cross","url":"https://www.redcross.org/donate/donation.html/"},
+    {text:"Doctors Without Borders","url":"https://donate.doctorswithoutborders.org/"},
+    {text:"Save the Children","url":"https://www.savethechildren.org/us/donate"},
+    {text:"Human Rights Watch","url":"https://www.hrw.org/donate"},
+    {text:"Plan International","url":"https://plan-international.org/donate"},
+    {text:"World Vision","url":"https://www.worldvision.org/donate"}
+  ];
+
+  const eduContainer = document.getElementById('educationLinks');
+  educationLinks.forEach(link => {
+    const a = document.createElement('a');
+    a.href = link.url;
+    a.target = "_blank";
+    a.textContent = link.text;
+    eduContainer.appendChild(a);
+  });
+
+  const donationContainer = document.getElementById('donationLinks');
+  donationLinks.forEach(link => {
+    const a = document.createElement('a');
+    a.href = link.url;
+    a.target = "_blank";
+    a.textContent = link.text;
+    donationContainer.appendChild(a);
+  });
+</script>
+
+</body>
+</html>
+

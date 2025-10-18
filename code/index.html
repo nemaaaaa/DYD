@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Do You Discriminate?</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+
+ 
+<header class="pixel-header">
+  <div class="decor-left"></div>
+  <div class="decor-right"></div>
+  <h1>Do You Discriminate?</h1>
+</header>
+
+<style>
+/* Pixel-style font (retro game vibe) */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+.pixel-header {
+  position: relative;
+  width: 90%;
+  max-width: 900px;
+  margin: 40px auto;
+  text-align: center;
+  padding: 20px 15px;
+  background: rgba(255, 240, 245, 0.25); /* subtle pink tint, transparent */
+  border: 2px solid rgba(215, 160, 155, 0.4);
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(167, 107, 97, 0.3);
+  font-family: 'Press Start 2P', cursive;
+  color: #4a2c2a; /* dark pink/brown text color */
+  text-shadow: 1px 1px 0 #e9c0be, 2px 2px 0 #d7a09b;
+  z-index: 2;
+}
+
+/* Decorative Indian pattern accents */
+.pixel-header .decor-left,
+.pixel-header .decor-right {
+  position: absolute;
+  top: 50%;
+  width: 60px;
+  height: 60px;
+  background: url('mandala-paisley.png') center/contain no-repeat; /* replace with your PNG/PNG sprite of mandala or paisley */
+  opacity: 0.35;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.pixel-header .decor-left {
+  left: -30px;
+}
+
+.pixel-header .decor-right {
+  right: -30px;
+}
+
+/* Responsive text */
+.pixel-header h1 {
+  font-size: 2.2rem; /* scale as needed */
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* Optional: subtle hover glow effect */
+.pixel-header:hover {
+  box-shadow: 0 5px 20px rgba(235, 182, 182, 0.5), 0 0 10px rgba(201, 155, 142, 0.3);
+}
+</style>
+ 
+<!-- Pixel-style Button linking to index.html -->
+<a href="room.html" class="pixel-button">
+  Start
+  <span class="decor-left"></span>
+  <span class="decor-right"></span>
+</a>
+
+<style>
+/* Pixel-style button */
+.pixel-button {
+  position: relative;
+  display: inline-block;
+  padding: 12px 25px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.8rem;
+  color: #fff8f6; /* pale pink text */
+  background: linear-gradient(135deg, #d7a09b, #e9c0be); /* pink gradient */
+  border: 2px solid rgba(215, 160, 155, 0.5);
+  border-radius: 12px;
+  box-shadow: 0 3px 6px rgba(170, 110, 105, 0.3);
+  cursor: pointer;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  overflow: hidden;
+  text-decoration: none; /* remove underline for <a> */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect */
+.pixel-button:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 12px rgba(150, 90, 85, 0.4);
+  background: linear-gradient(135deg, #c78a85, #e3b7b5);
+}
+
+/* Decorative Indian patterns on sides */
+.pixel-button .decor-left,
+.pixel-button .decor-right {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  background: url('mandala-paisley-small.png') center/contain no-repeat; /* your small mandala or paisley PNG */
+  opacity: 0.35;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.pixel-button .decor-left {
+  left: 5px;
+}
+
+.pixel-button .decor-right {
+  right: 5px;
+}
+</style>
+
+
+
+
+  <div class="character-container">
+    <img id="character" src="char1.png" alt="Pixel Character" />
+  </div>
+
+  <script src="animation.js"></script>
+
+
+  <script src="animation.js"></script>
+
+
+
+
+
+<!-- Decorative side images -->
+<img src="decor.png" class="decor decor-left" alt="Decorative Left">
+<img src="decor.png" class="decor decor-right" alt="Decorative Right">
+
+<canvas id="particleCanvas"></canvas>
+
+<script>
+const canvas = document.getElementById("particleCanvas");
+const ctx = canvas.getContext("2d");
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+for (let i = 0; i < 50; i++) {
+  particles.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    size:2+Math.random() * 8,
+    speedY: 0.2 + Math.random() * 0.5,
+    opacity: Math.random() * 0.5 + 0.3
+  });
+}
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    ctx.fillStyle = `rgba(200,180,150,${p.opacity})`;
+    ctx.fillRect(p.x, p.y, p.size, p.size);
+    p.y += p.speedY;
+    if (p.y > canvas.height) p.y = -p.size;
+  });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+</script>
+
+<audio id="click-sound" src="click.mp3"></audio>
+<script>
+const sound = document.getElementById("click-sound");
+document.querySelector("Start button").addEventListener("click", () => {
+  sound.play();
+});
+</script>
+
+<script>
+  window.addEventListener("load", () => {
+    // Scroll slightly down on load
+    window.scrollTo({ top: 50, behavior: "auto" }); 
+    // Lock scrolling after a short delay
+    setTimeout(() => {
+      document.body.style.overflow = "hidden";
+    }, 50);
+  });
+</script>
+
+
+</body>
+</html>
+
+
+
